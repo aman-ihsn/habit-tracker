@@ -13,13 +13,13 @@
 <style>
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Today and Habits side by side (stacked on phones), year charts below */
-:root{color-scheme:dark;--page:#000;--panel:#0a0d0d;--empty:#121a1b;--input:#0f1717;--text:#dfe7e7;--muted:#7d898a;
---l1:#12454a;--l2:#155e63;--l3:#1c7275;--l4:#2fa39c;--l5:#86e3d5;--warn:#ff8f8f}
+:root{color-scheme:dark;--page:#000;--panel:#0a2225;--empty:#153135;--input:#10363a;--text:#dfe7e7;--muted:#7d898a;
+--l1:#17565c;--l2:#155e63;--l3:#1c7275;--l4:#2fa39c;--l5:#86e3d5;--warn:#ff8f8f}
 body{background:var(--page);color:var(--text);font:14px 'Roboto Mono',ui-monospace,monospace}
 main{max-width:1000px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2{color:var(--l5);font-size:20px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px;text-transform:uppercase}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;align-items:start}
-.panel{background:var(--panel);border:1px solid #14201f;border-radius:6px;padding:16px;min-width:0}
+.panel{background:var(--panel);border:1px solid #256469;border-radius:6px;padding:16px;min-width:0}
 .panel h1,.panel h2{margin-bottom:16px}
 .nav{display:grid;grid-template-columns:44px 1fr 44px;gap:8px}.nav button,.nav input{height:44px}.nav input{min-width:0;width:100%;text-align:center}
 .nav button{font-size:20px;padding:0}
@@ -56,7 +56,7 @@ button:not(.day):active:not(:disabled){transform:scale(.95)}
 .day:disabled{opacity:1}.day.sel{outline:2px solid var(--text)}
 .l1{background:var(--l1)}.l2{background:var(--l2)}.l3{background:var(--l3)}.l4{background:var(--l4)}.l5{background:var(--l5)}
 #calendar{margin-top:12px}
-.cday.today{outline:2px solid #fff}.cday.sel{outline:2px solid var(--l5)}.cday.sel.today{outline-color:#fff}
+.cday.weekend{background:#324446}.cday.today{outline:2px solid #fff}.cday.sel{outline:2px solid var(--l5)}.cday.sel.today{outline-color:#fff}
 #drop{width:100%;height:44px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 12px;text-align:left}
 .tags{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 4px;font-size:11px;color:var(--muted)}.tags span{display:flex;gap:5px;align-items:center}
 .dot{width:10px;height:10px;border-radius:2px;flex:none;display:inline-block}
@@ -241,7 +241,7 @@ function renderCalendar(){
   if(!calBuilt){calBuilt=true;buildCalChart()}
   const t=realToday();
   $('calchart').querySelectorAll('button').forEach(b=>{const k=b.dataset.k,list=eventsOn(k),c=[...new Set(list.map(e=>colorOf(e.cat)))];
-    b.className='day cday'+(k===t?' today':'')+(k===calSel?' sel':'');
+    b.className='day cday'+([0,6].includes(new Date(k+'T00:00:00Z').getUTCDay())?' weekend':'')+(k===t?' today':'')+(k===calSel?' sel':'');
     b.style.background=c.length>1?`linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)`:c[0]||'';
     b.title=nice(k,true)+(list.length?': '+list.map(e=>e.name).join(', '):'');b.setAttribute('aria-label',b.title)});
   const n=eventsOn(calSel).length;
